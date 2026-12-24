@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄★~ Mi Espacio Navideño Especial ~★🎄</title>
+  <style>
+    /* ========================================================================
+       1. PALETA DE COLORES NAVIDEÑA Y2K (EDITABLE)
+       ======================================================================== */
+    :root {
+      /* Fondos invernales oscuros y contrastantes */
+      --bg-dark: #0f1c19;
+      --bg-grid-line: #1b332d;
+      --window-bg: #fffdf9;
+
+      /* Pasteles navideños para los 5 regalos disponibles */
+      --panel-xmas-red: #ffd6dc;
+      --panel-xmas-green: #d2f5e3;
+      --panel-xmas-gold: #fff0b3;
+      --panel-xmas-ice: #d6f1ff;
+      --panel-xmas-berry: #f3d9ff;
+
+      /* Barras y acentos navideños */
+      --titlebar-start: #c9184a;
+      --titlebar-end: #2d6a4f;
+      --accent-red: #d90429;
+      --accent-green: #1b4332;
+      --accent-gold: #ffb703;
+      --text-main: #1d1e22;
+      --text-muted: #4f5d58;
+
+      /* Bordes y sombras retro */
+      --border-dark: #141a18;
+      --shadow-hard: 5px 5px 0px #070d0b;
+
+      /* Tipografías retro del sistema */
+      --font-pixel: "Courier New", Courier, "Lucida Console", monospace;
+      --font-ui: Verdana, Tahoma, "Trebuchet MS", sans-serif;
+    }
+
+    /* ========================================================================
+       2. RESET, FONDO NAVIDEÑO Y COPOS DE NIEVE
+       ======================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(#ffffff 1.2px, transparent 1.2px),
+        radial-gradient(#ffd166 1.5px, transparent 1.5px),
+        linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+      background-size: 85px 85px, 140px 140px, 28px 28px, 28px 28px;
+      background-position: 0 0, 40px 60px, 0 0, 0 0;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Contenedor de nieve animada (no bloquea clics) */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: #ffffff;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+      user-select: none;
+      animation: fallSnow linear infinite;
+    }
+
+    @keyframes fallSnow {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.3;
+      }
+    }
+
+    /* ========================================================================
+       4. CONTENEDOR Y VENTANAS ESTILO OS ANTIGUO
+       ======================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: 980px;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 20;
+    }
+
+    .retro-window {
+      width: 100%;
+      background: var(--window-bg);
+      border: 3px solid var(--border-dark);
+      box-shadow: var(--shadow-hard);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .window-titlebar {
+      background: linear-gradient(90deg, var(--titlebar-start), var(--titlebar-end));
+      border-bottom: 3px solid var(--border-dark);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-pixel);
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #141a18;
+      font-size: 0.95rem;
+    }
+
+    .window-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      background: #fff3b0;
+      color: var(--border-dark);
+      text-shadow: none;
+      border: 2px solid var(--border-dark);
+      box-shadow: inset 1px 1px 0 #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    .win-btn-text {
+      background: var(--accent-gold);
+      border: 2px solid var(--border-dark);
+      padding: 2px 8px;
+      font-family: var(--font-pixel);
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--border-dark);
+    }
+
+    .win-btn-text:hover {
+      background: #fff;
+    }
+
+    .window-body {
+      padding: 24px;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    .active-view {
+      animation: windowPopIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    /* ========================================================================
+       5. PANTALLA DE BIENVENIDA NAVIDEÑA
+       ======================================================================== */
+    .welcome-layout {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .welcome-media-box {
+      flex: 0 0 215px;
+      height: 215px;
+      background: repeating-linear-gradient(
+        45deg,
+        #ffe5ec,
+        #ffe5ec 10px,
+        #d8f3dc 10px,
+        #d8f3dc 20px
+      );
+      border: 3px dashed var(--accent-red);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .welcome-media-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--border-dark);
+    }
+
+    .pixel-placeholder {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--border-dark);
+      padding: 14px;
+      text-align: center;
+      font-family: var(--font-pixel);
+      color: var(--accent-green);
+    }
+
+    .pixel-placeholder span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .welcome-text-box {
+      flex: 1;
+    }
+
+    .retro-heading {
+      font-family: var(--font-pixel);
+      font-size: 1.85rem;
+      color: var(--accent-red);
+      text-shadow: 2px 2px 0px #ffd166;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .divider-stars {
+      color: var(--accent-green);
+      letter-spacing: 2px;
+      margin: 10px 0 14px;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .retro-paragraph {
+      background: #fff;
+      border: 2px solid var(--border-dark);
+      padding: 14px;
+      line-height: 1.6;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .retro-action-btn {
+      background: var(--accent-red);
+      color: #fff;
+      border: 3px solid var(--border-dark);
+      box-shadow: inset 2px 2px 0px #ff8fa3, 4px 4px 0px var(--border-dark);
+      padding: 12px 22px;
+      font-family: var(--font-pixel);
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
+    }
+
+    .retro-action-btn:hover {
+      background: #b50021;
+      transform: translate(-1px, -1px);
+      box-shadow: inset 2px 2px 0px #ffb3c1, 5px 5px 0px var(--border-dark);
+    }
+
+    .retro-action-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--border-dark);
+    }
+
+    .secondary-btn {
+      background: var(--accent-green);
+      box-shadow: inset 2px 2px 0px #74c69d, 4px 4px 0px var(--border-dark);
+    }
+
+    .secondary-btn:hover {
+      background: #143326;
+    }
+
+    /* ========================================================================
+       6. SECCIÓN DE REGALOS (5 DESBLOQUEADOS + 5 BLOQUEADOS NIVEL 24)
+       ======================================================================== */
+    .gifts-header-banner {
+      text-align: center;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff0f3,
+        #fff0f3 12px,
+        #e9f5db 12px,
+        #e9f5db 24px
+      );
+      border: 2px solid var(--border-dark);
+      padding: 12px;
+      margin-bottom: 22px;
+    }
+
+    .gifts-header-banner h2 {
+      font-family: var(--font-pixel);
+      font-size: 1.45rem;
+      color: var(--accent-red);
+      text-shadow: 1px 1px 0 #fff;
+    }
+
+    .gifts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .gift-card {
+      width: 260px;
+      border: 3px solid var(--border-dark);
+      box-shadow: 4px 4px 0px var(--border-dark);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .gift-theme-1 { background: var(--panel-xmas-red); }
+    .gift-theme-2 { background: var(--panel-xmas-green); }
+    .gift-theme-3 { background: var(--panel-xmas-gold); }
+    .gift-theme-4 { background: var(--panel-xmas-ice); }
+    .gift-theme-5 { background: var(--panel-xmas-berry); }
+
+    .gift-card:not(.locked-gift)::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(25deg);
+      animation: retroShine 4.5s infinite;
+      pointer-events: none;
+    }
+
+    .gift-card:nth-child(2)::after { animation-delay: 0.8s; }
+    .gift-card:nth-child(3)::after { animation-delay: 1.6s; }
+    .gift-card:nth-child(4)::after { animation-delay: 2.4s; }
+    .gift-card:nth-child(5)::after { animation-delay: 3.2s; }
+
+    .gift-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 7px 9px 0px var(--border-dark);
+    }
+
+    .gift-card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #fff;
+      border: 2px solid var(--border-dark);
+      font-family: var(--font-pixel);
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 6px;
+    }
+
+    .gift-status-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent-red);
+      color: #fff;
+      font-family: var(--font-pixel);
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 6px;
+    }
+
+    .gift-card.opened .gift-status-tag {
+      background: var(--accent-green);
+    }
+
+    .gift-card.opened .gift-lid {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: translateY(-12px) rotate(-8deg);
+    }
+
+    .gift-box-visual {
+      width: 110px;
+      height: 110px;
+      margin: 18px auto 12px;
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    .gift-card:nth-child(even) .gift-box-visual {
+      animation-delay: 0.6s;
+    }
+
+    .gift-card-label {
+      background: #fff;
+      border: 2px solid var(--border-dark);
+      padding: 6px 10px;
+      font-family: var(--font-pixel);
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    /* Separador bastón de caramelo entre regalos disponibles y bloqueados */
+    .candy-cane-divider {
+      margin: 30px 0 22px;
+      border: 2px solid var(--border-dark);
+      background: repeating-linear-gradient(
+        45deg,
+        #d90429,
+        #d90429 14px,
+        #ffffff 14px,
+        #ffffff 28px
+      );
+      padding: 8px;
+      text-align: center;
+    }
+
+    .candy-cane-divider span {
+      background: #141a18;
+      color: #ffd166;
+      padding: 4px 14px;
+      font-family: var(--font-pixel);
+      font-weight: bold;
+      font-size: 0.92rem;
+      border: 2px solid #ffd166;
+      display: inline-block;
+    }
+
+    /* Banner donde se resalta el aviso del Nivel 24 al hacer clic */
+    .level24-alert-box {
+      margin: 0 auto 20px;
+      max-width: 720px;
+      background: #23272e;
+      color: #b0b8c4;
+      border: 3px dashed #6c757d;
+      padding: 14px 18px;
+      text-align: center;
+      font-family: var(--font-pixel);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: all 0.25s ease;
+    }
+
+    /* Estado resaltado al pulsar cualquiera de los 5 regalos bloqueados */
+    .level24-alert-box.highlighted {
+      background: #fff3b0;
+      color: #9b001c;
+      border: 3px solid var(--accent-red);
+      box-shadow: 0 0 0 4px #ffd166, 5px 5px 0px var(--border-dark);
+      font-weight: bold;
+      font-size: 1.05rem;
+      transform: scale(1.02);
+    }
+
+    /* Estilos de las 5 cajas bloqueadas de abajo */
+    .gift-card.locked-gift {
+      background: repeating-linear-gradient(
+        -45deg,
+        #d8dee9,
+        #d8dee9 10px,
+        #c5cedb 10px,
+        #c5cedb 20px
+      );
+      filter: grayscale(0.35);
+      opacity: 0.92;
+    }
+
+    .gift-card.locked-gift:hover {
+      transform: translateY(-3px);
+      filter: grayscale(0.1);
+    }
+
+    .gift-card.locked-gift .gift-status-tag {
+      background: #2b2d42;
+      color: #ffd166;
+    }
+
+    .gift-card.locked-gift .gift-box-visual {
+      animation: none;
+    }
+
+    .gift-card.locked-shake {
+      animation: lockedWobble 0.45s ease;
+    }
+
+    @keyframes lockedWobble {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    /* ========================================================================
+       7. ANIMACIÓN DE APERTURA DE LA CAJA
+       ======================================================================== */
+    .gift-card.opening {
+      animation: boxShakeAndBurst 0.75s ease forwards;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .gift-card.opening .gift-lid {
+      animation: lidFlyOff 0.7s ease forwards;
+      transform-origin: center;
+    }
+
+    @keyframes boxShakeAndBurst {
+      0%   { transform: scale(1) rotate(0deg); }
+      15%  { transform: scale(1.05) rotate(-5deg); }
+      30%  { transform: scale(1.08) rotate(5deg); }
+      45%  { transform: scale(1.1) rotate(-6deg); }
+      60%  { transform: scale(1.12) rotate(4deg); }
+      80%  { transform: scale(1.18); box-shadow: 0 0 25px #ffd166, 0 0 40px var(--accent-red); }
+      100% { transform: scale(1.05); }
+    }
+
+    @keyframes lidFlyOff {
+      0%   { transform: translateY(0) rotate(0deg); }
+      50%  { transform: translateY(-12px) rotate(-8deg); }
+      100% { transform: translateY(-32px) rotate(18deg); opacity: 0.2; }
+    }
+
+    /* ========================================================================
+       8. VENTANA EMERGENTE DEL REGALO
+       ======================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 17, 0.85);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      animation: fadeInOverlay 0.25s ease;
+    }
+
+    .modal-window {
+      max-width: 760px;
+      width: 100%;
+      background: #fff;
+      animation: modalAppear 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .close-x {
+      background: var(--accent-red);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .close-x:hover {
+      background: #9b001c;
+    }
+
+    .modal-content-layout {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #fff8f9 0%, #eef9f2 100%);
+    }
+
+    .modal-corner-portrait {
+      flex: 0 0 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      width: 240px;
+      height: 240px;
+      background: var(--panel-xmas-gold);
+      border: 4px solid var(--border-dark);
+      box-shadow: 5px 5px 0px var(--accent-red);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-fallback {
+      text-align: center;
+      padding: 12px;
+      font-family: var(--font-pixel);
+      color: var(--accent-green);
+    }
+
+    .fallback-face {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .portrait-badge {
+      margin-top: -12px;
+      background: var(--accent-green);
+      color: #ffd166;
+      border: 2px solid var(--border-dark);
+      padding: 2px 12px;
+      font-family: var(--font-pixel);
+      font-size: 0.8rem;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .modal-message-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gift-tag {
+      align-self: flex-start;
+      background: var(--panel-xmas-green);
+      color: var(--accent-green);
+      border: 2px solid var(--border-dark);
+      padding: 2px 10px;
+      font-family: var(--font-pixel);
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .modal-heading {
+      font-family: var(--font-pixel);
+      font-size: 1.65rem;
+      color: var(--accent-red);
+      line-height: 1.25;
+    }
+
+    .retro-hr {
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent-red) 0px,
+        var(--accent-red) 10px,
+        var(--accent-green) 10px,
+        var(--accent-green) 20px
+      );
+      margin: 12px 0 16px;
+    }
+
+    .modal-body-text {
+      background: #fff;
+      border: 2px solid var(--border-dark);
+      padding: 16px;
+      font-size: 1rem;
+      line-height: 1.65;
+      min-height: 130px;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ========================================================================
+       9. UTILIDADES
+       ======================================================================== */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========================================================================
+       10. ANIMACIONES GENERALES
+       ======================================================================== */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes retroShine {
+      0% { left: -60%; }
+      30%, 100% { left: 140%; }
+    }
+
+    @keyframes windowPopIn {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes modalAppear {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ========================================================================
+       11. RESPONSIVE
+       ======================================================================== */
+    @media (max-width: 720px) {
+      .welcome-layout,
+      .modal-content-layout {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .welcome-media-box {
+        width: 170px;
+        height: 170px;
+        flex: none;
+      }
+
+      .modal-corner-portrait {
+        flex: none;
+      }
+
+      .portrait-frame {
+        width: 190px;
+        height: 190px;
+      }
+
+      .gift-tag {
+        align-self: center;
+      }
+
+      .modal-footer-actions {
+        justify-content: center;
+      }
+
+      .gift-card {
+        width: 100%;
+        max-width: 300px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nieve navideña animada -->
+  <div id="snow-container" class="snow-container" aria-hidden="true"></div>
+
+  <main class="main-container">
+
+    <!-- VISTA 1: PANTALLA DE BIENVENIDA NAVIDEÑA -->
+    <section id="welcome-screen" class="retro-window active-view">
+      <div class="window-body welcome-layout">
+        <div class="welcome-media-box" id="welcome-media-container">
+          <img id="welcome-img" src="" alt="Imagen de bienvenida navideña" class="hidden" />
+          <div id="welcome-placeholder" class="pixel-placeholder">
+            <span>🎄</span>
+            <small>assets/bienvenida.png<br>(Opcional)</small>
+          </div>
+        </div>
+
+        <div class="welcome-text-box">
+          <h1 id="welcome-title" class="retro-heading">Cargando título...</h1>
+          <div class="divider-stars">🎄 · · ❄ · · ★ · · ❄ · · 🎄</div>
+          <p id="welcome-message" class="retro-paragraph">Cargando mensaje...</p>
+
+          <button id="btn-start" class="retro-action-btn">
+            <span id="btn-start-text">Ir al árbol de regalos</span> ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: SECCIÓN DE REGALOS (5 DESBLOQUEADOS + 5 BLOQUEADOS) -->
+    <section id="gifts-screen" class="retro-window hidden-view">
+      <div class="window-body">
+        <div class="window-controls">
+          <button id="btn-back-welcome" class="win-btn-text" title="Volver al inicio">« Inicio</button>
+        </div>
+        <div class="gifts-header-banner">
+          <h2 id="gifts-section-title">cada caja es un pequeño trozo de lo que siento</h2>
+        </div>
+
+        <!-- Fila superior: 5 regalos interactivos -->
+        <div id="gifts-grid" class="gifts-grid"></div>
+
+        <!-- Separador navideño hacia los regalos bloqueados -->
+        <div class="candy-cane-divider">
+          <span>🔒 REGALOS BLOQUEADOS — NIVEL 24 REQUERIDO 🔒</span>
+        </div>
+
+        <!-- Recuadro del mensaje que se resalta al hacer clic en una caja bloqueada -->
+        <div id="level24-alert" class="level24-alert-box" role="status" aria-live="polite">
+          se que capaz te da curiosidad que hay aca...pero debes desbloquear el nivel 24 para saberlo
+        </div>
+
+        <!-- Fila inferior: 5 regalos bloqueados -->
+        <div id="locked-gifts-grid" class="gifts-grid"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: VENTANA EMERGENTE DEL REGALO -->
+    <div id="gift-modal-overlay" class="modal-overlay hidden-view" role="dialog" aria-modal="true">
+      <article class="retro-window modal-window">
+        <div class="window-titlebar modal-titlebar">
+          <span id="modal-window-bar-title" class="window-title">🎁 Sorpresa_Navideña.msg</span>
+          <div class="window-controls">
+            <button id="btn-close-x" class="win-btn close-x" aria-label="Cerrar">×</button>
+          </div>
+        </div>
+
+        <div class="window-body modal-content-layout">
+          <div class="modal-corner-portrait">
+            <div class="portrait-frame">
+              <img id="modal-gift-img" src="" alt="Ilustración del regalo" />
+              <div id="modal-img-fallback" class="portrait-fallback hidden">
+                <span class="fallback-face">🎅( ^ _ ^ )</span>
+                <small id="modal-img-path-hint">assets/regalo1.png</small>
+              </div>
+            </div>
+            <div class="portrait-badge">🎄 FELIZ NAVIDAD 🎄</div>
+          </div>
+
+          <div class="modal-message-area">
+            <span id="modal-gift-number" class="gift-tag">REGALO #1</span>
+            <h2 id="modal-gift-title" class="modal-heading">Título del regalo</h2>
+            <div class="retro-hr"></div>
+            <div id="modal-gift-text" class="modal-body-text">
+              Mensaje personalizado...
+            </div>
+
+            <div class="modal-footer-actions">
+              <button id="btn-close-gift" class="retro-action-btn secondary-btn">
+                « <span id="btn-close-text">Volver al árbol</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </main>
+
+  <script>
+    /* ========================================================================
+       ★ ZONA DE PERSONALIZACIÓN FÁCIL ★
+       Edita únicamente este bloque para cambiar títulos, mensajes e imágenes.
+       ======================================================================== */
+    const CONFIGURACION_PAGINA = {
+      bienvenida: {
+        titulo: "para mi pequeño, lindo y sobre todo tierno Charlie",
+        mensaje:
+          "bien, YA ES NAVIDAD!! esa epoca del año donde nos recordamos a cada uno de nosoros el progreso que hemos realizado paso tras paso, y aquella epoca donde pasar el tiempo con la gente que nos aprecia y que nunca nos ha defraudado se ha vuelto lo mas escencial y pues...sabes perfecamene que un simple texto como regalo no es lo mioo, por ende quise compartir algo de mi especialidad para demostrarte cuan importante eres para mi, y como me has reiterado que soy tu favorito pues...es lo minimo que puedo hhacer por ti",
+        imagenOpcional: "37e0245e7f008b0126ce693fa523f872.jpg",
+        textoBotonContinuar: "VEN: ABRE TUS REGALOS HERMANITO"
+      },
+
+      textosInterfaz: {
+        tituloSeccionRegalos: "cada caja es un pequeño trozo de lo que siento",
+        textoBotonCerrarRegalo: "Volver a los regalos",
+        mensajeBloqueadoNivel24:
+          "se que capaz te da curiosidad que hay aca...pero debes desbloquear el nivel 24 para saberlo"
+      },
+
+      // Los 5 regalos desbloqueados (fila superior)
+      regalos: [
+        {
+          id: 1,
+          etiquetaCaja: "Regalo #1",
+          titulo: "PRIMER AGRADECIMIENTO",
+          mensaje:
+            "Ya casi 12 meses del año, un año de muchos en sí, pero la verdad se caracteriza por lo tan impresionante que en el poco tiempo de 4 meses hayas dejado una marca imborrable y tan profunda en mi corazón. Han sido días y noches tan hermosas donde, a pesar de conflictos e intervenciones de gente de mierda, hemos podido dejar esas asperezas de lado. La verdad, siento que fue ayer cuando vimos Arcane, cuando jugamos LoL en sí, esa noche de Roblox y las veces que nos apoyamos mutuamente durante nuestros bajones de ánimo... De verdad, como tú me dijiste, he sido el hombre que ha hecho lo que nadie hizo por ti. La verdad... opino lo mismo de ti.",
+          imagen: "Timebomb _ matching christmas pfpa.jpg",
+          temaVisual: "gift-theme-1",
+          colorCaja: "#e63946",
+          colorLazo: "#ffd166"
+        },
+        {
+          id: 2,
+          etiquetaCaja: "Regalo #2",
+          titulo: "TU MÁS LINDA VIRTUD",
+          mensaje:
+            "De verdad resalto mucho cómo has podido luchar ante toda adversidad, ya sean temas laborales, estrés en sí o las palabras de la gente que tanto te hizo daño. Es de admirar cómo por delante de todo siempre colocas el amor como respuesta, y el recibir dicho sentimiento se convirtió en la mejor droga a la cual me he vuelto adicto.",
+          imagen: "24786d8b2bcede37d32b4db17c34d719.jpg",
+          temaVisual: "gift-theme-2",
+          colorCaja: "#2d6a4f",
+          colorLazo: "#ff4d6d"
+        },
+        {
+          id: 3,
+          etiquetaCaja: "Regalo #3",
+          titulo: "El apoyo más sincero",
+          mensaje:
+            "A raíz de varias situaciones, debido al intenso apoyo y aprecio que te tengo, ha sido un enorme placer el guiarte en este rumbo. Fue muy lindo el abrirte los ojos ante muchas perspectivas de tu vida en sí, darte a entender que no fuiste el culpable de muchos errores que te hicieron creer, el darte ese impulso para que salieras de tu burbuja... Charlie, con tan solo ver que ya eres capaz de hablar con tus compañeros de trabajo me hace tan, pero tan feliz... Espero que de verdad tu corazón haya recibido todo el apoyo sincero que te otorgué como el ser más importante que has tenido en este contexto.",
+          imagen: "Isha & Jinx.jpg",
+          temaVisual: "gift-theme-3",
+          colorCaja: "#ffb703",
+          colorLazo: "#d90429"
+        },
+        {
+          id: 4,
+          etiquetaCaja: "Regalo #4",
+          titulo: "Nuestra retorcida mente",
+          mensaje:
+            "Sabes perfectamente lo mucho que significamos el uno para el otro, pero de verdad, nunca me cansaré de repetirlo. Cambiaste mi vida por completo, como te lo dije ayer en esa llamada. Fuiste la luz al final del túnel que necesitaba ante todo el desastre que sucedía a mi alrededor. Así como yo te enseñé cosas, tú también me educaste en muchos aspectos de mi vida, aunque no lo creas. Tan solo ver una notificación tuya, aunque sea puteándome, me sube el ánimo y me llena de alegría y emoción. Cada vez que me hablas de algún gusto tuyo, por más pequeño que creas que sea... simplemente me encanta. Y de verdad, todos esos momentos invaluables nunca los cambiaría por nada.",
+          imagen: "descarga.jpg",
+          temaVisual: "gift-theme-4",
+          colorCaja: "#4cc9f0",
+          colorLazo: "#ffffff"
+        },
+        {
+          id: 5,
+          etiquetaCaja: "Regalo #5",
+          titulo: "Agradecimiento eterno",
+          mensaje:
+            "Me quedo corto con tantas palabras para poder expresarme hacia ti con todo el cariño y amor que tengo de manera fraternal. Eres el complemento que siempre deseé en todo sentido... y de verdad este es el mejor regalo de Navidad que tengo. No te reemplazaría por nada y siempre, siempre vas a estar en mi consideración y estaré para ti en cualquier instante. Tengo más que decir, pero pues... faltan pocos días para continuarlas. Charlie, feliz Navidad y, por mi parte, eres mi persona favorita y te adoro con toda mi alma. Estoy orgulloso de ti y de lo que vendrá... Nunca dejes de luchar por más que los días se tornen grises, y si estás envuelto en la oscuridad... yo estaré sosteniendo tu linterna de luz llena de esperanza.",
+          imagen: "regalo5.png",
+          temaVisual: "gift-theme-5",
+          colorCaja: "#9d4edd",
+          colorLazo: "#ffd166"
+        }
+      ]
+    };
+
+    /* ========================================================================
+       LÓGICA DE LA APLICACIÓN
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      const snowContainer = document.getElementById("snow-container");
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const giftsScreen = document.getElementById("gifts-screen");
+      const giftsGrid = document.getElementById("gifts-grid");
+      const lockedGiftsGrid = document.getElementById("locked-gifts-grid");
+      const level24Alert = document.getElementById("level24-alert");
+
+      const welcomeTitle = document.getElementById("welcome-title");
+      const welcomeMessage = document.getElementById("welcome-message");
+      const welcomeImg = document.getElementById("welcome-img");
+      const welcomePlaceholder = document.getElementById("welcome-placeholder");
+      const btnStart = document.getElementById("btn-start");
+      const btnStartText = document.getElementById("btn-start-text");
+      const btnBackWelcome = document.getElementById("btn-back-welcome");
+      const giftsSectionTitle = document.getElementById("gifts-section-title");
+
+      const modalOverlay = document.getElementById("gift-modal-overlay");
+      const modalWindowBarTitle = document.getElementById("modal-window-bar-title");
+      const modalGiftNumber = document.getElementById("modal-gift-number");
+      const modalGiftTitle = document.getElementById("modal-gift-title");
+      const modalGiftText = document.getElementById("modal-gift-text");
+      const modalGiftImg = document.getElementById("modal-gift-img");
+      const modalImgFallback = document.getElementById("modal-img-fallback");
+      const modalImgPathHint = document.getElementById("modal-img-path-hint");
+      const btnCloseGift = document.getElementById("btn-close-gift");
+      const btnCloseText = document.getElementById("btn-close-text");
+      const btnCloseX = document.getElementById("btn-close-x");
+
+      const regalosAbiertos = new Set();
+      let animacionEnCurso = false;
+      let alertaTimeout = null;
+
+      // 1. Generar nieve navideña ligera en pantalla
+      function crearNieveNavidena() {
+        const simbolos = ["❄", "❅", "❆", "•"];
+        const cantidad = 26;
+
+        for (let i = 0; i < cantidad; i++) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          flake.textContent = simbolos[i % simbolos.length];
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.fontSize = `${10 + Math.random() * 12}px`;
+          flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+          flake.style.animationDelay = `${Math.random() * 6}s`;
+          snowContainer.appendChild(flake);
+        }
+      }
+
+      // 2. Cargar textos e imagen de bienvenida
+      function cargarBienvenida() {
+        welcomeTitle.textContent = CONFIGURACION_PAGINA.bienvenida.titulo;
+        welcomeMessage.textContent = CONFIGURACION_PAGINA.bienvenida.mensaje;
+        btnStartText.textContent = CONFIGURACION_PAGINA.bienvenida.textoBotonContinuar;
+        giftsSectionTitle.textContent = CONFIGURACION_PAGINA.textosInterfaz.tituloSeccionRegalos;
+        btnCloseText.textContent = CONFIGURACION_PAGINA.textosInterfaz.textoBotonCerrarRegalo;
+        level24Alert.textContent = CONFIGURACION_PAGINA.textosInterfaz.mensajeBloqueadoNivel24;
+
+        const rutaImg = CONFIGURACION_PAGINA.bienvenida.imagenOpcional.trim();
+        if (rutaImg !== "") {
+          welcomeImg.src = rutaImg;
+          welcomeImg.classList.remove("hidden");
+          welcomePlaceholder.classList.add("hidden");
+
+          welcomeImg.onerror = () => {
+            welcomeImg.classList.add("hidden");
+            welcomePlaceholder.classList.remove("hidden");
+          };
+        }
+      }
+
+      // 3. Renderizar los 5 regalos disponibles (fila superior)
+      function renderizarCajasRegalo() {
+        giftsGrid.innerHTML = "";
+
+        CONFIGURACION_PAGINA.regalos.forEach((regalo) => {
+          const card = document.createElement("div");
+          card.className = `gift-card ${regalo.temaVisual}`;
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", `Abrir ${regalo.etiquetaCaja}`);
+
+          const yaAbierto = regalosAbiertos.has(regalo.id);
+          if (yaAbierto) card.classList.add("opened");
+
+          card.innerHTML = `
+            <span class="gift-card-badge">#0${regalo.id}</span>
+            <span class="gift-status-tag">${yaAbierto ? "ABIERTO 🎄" : "ABRIR ★"}</span>
+
+            <div class="gift-box-visual">
+              ${crearSVGCajaRegalo(regalo.colorCaja, regalo.colorLazo, regalo.id, false)}
+            </div>
+
+            <div class="gift-card-label">${regalo.etiquetaCaja}</div>
+          `;
+
+          card.addEventListener("click", () => abrirRegalo(regalo, card));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              abrirRegalo(regalo, card);
+            }
+          });
+
+          giftsGrid.appendChild(card);
+        });
+      }
+
+      // 4. Renderizar los 5 regalos bloqueados (fila inferior)
+      function renderizarCajasBloqueadas() {
+        lockedGiftsGrid.innerHTML = "";
+
+        for (let i = 1; i <= 5; i++) {
+          const numeroCaja = i + 5;
+          const card = document.createElement("div");
+          card.className = "gift-card locked-gift";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", `Regalo bloqueado #${numeroCaja}`);
+
+          card.innerHTML = `
+            <span class="gift-card-badge">#${numeroCaja < 10 ? "0" + numeroCaja : numeroCaja}</span>
+            <span class="gift-status-tag">LVL 24 🔒</span>
+
+            <div class="gift-box-visual">
+              ${crearSVGCajaRegalo("#6c757d", "#adb5bd", i, true)}
+            </div>
+
+            <div class="gift-card-label">Regalo #${numeroCaja} (Bloqueado)</div>
+          `;
+
+          const activarAvisoNivel24 = () => {
+            // Sacudida de caja cerrada
+            card.classList.remove("locked-shake");
+            void card.offsetWidth; // Reinicia la animación CSS
+            card.classList.add("locked-shake");
+
+            // Resaltar el texto exacto solicitado
+            level24Alert.textContent = CONFIGURACION_PAGINA.textosInterfaz.mensajeBloqueadoNivel24;
+            level24Alert.classList.add("highlighted");
+
+            clearTimeout(alertaTimeout);
+            alertaTimeout = setTimeout(() => {
+              level24Alert.classList.remove("highlighted");
+            }, 3200);
+          };
+
+          card.addEventListener("click", activarAvisoNivel24);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activarAvisoNivel24();
+            }
+          });
+
+          lockedGiftsGrid.appendChild(card);
+        }
+      }
+
+      // Genera el SVG de cada caja navideña (abrible o con candado)
+      function crearSVGCajaRegalo(colorCaja, colorLazo, variante, bloqueado) {
+        const simboloCentro = bloqueado ? "🔒" : ["🎄", "❄", "★", "🔔", "🦌"][(variante - 1) % 5];
+
+        return `
+          <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="110" rx="42" ry="6" fill="rgba(0,0,0,0.22)" />
+            <rect x="22" y="52" width="76" height="54" fill="${colorCaja}" stroke="#141a18" stroke-width="4" />
+            <rect x="52" y="52" width="16" height="54" fill="${colorLazo}" stroke="#141a18" stroke-width="3" />
+            <g class="gift-lid">
+              <rect x="16" y="36" width="88" height="18" fill="${colorCaja}" stroke="#141a18" stroke-width="4" />
+              <rect x="52" y="36" width="16" height="18" fill="${colorLazo}" stroke="#141a18" stroke-width="3" />
+              <path d="M60 36 C42 14, 24 26, 48 36 Z" fill="${colorLazo}" stroke="#141a18" stroke-width="3.5" />
+              <path d="M60 36 C78 14, 96 26, 72 36 Z" fill="${colorLazo}" stroke="#141a18" stroke-width="3.5" />
+              <circle cx="60" cy="35" r="6" fill="#fff" stroke="#141a18" stroke-width="3" />
+            </g>
+            <circle cx="60" cy="80" r="14" fill="#fff" stroke="#141a18" stroke-width="3" />
+            <text x="60" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#141a18">${simboloCentro}</text>
+          </svg>
+        `;
+      }
+
+      // 5. Abrir regalo disponible
+      function abrirRegalo(regalo, cardElement) {
+        if (animacionEnCurso) return;
+        animacionEnCurso = true;
+
+        cardElement.classList.add("opening");
+
+        setTimeout(() => {
+          regalosAbiertos.add(regalo.id);
+          modalWindowBarTitle.textContent = `🎄 ${regalo.etiquetaCaja}_Navidad.msg`;
+          modalGiftNumber.textContent = regalo.etiquetaCaja.toUpperCase();
+          modalGiftTitle.textContent = regalo.titulo;
+          modalGiftText.textContent = regalo.mensaje;
+
+          modalGiftImg.classList.remove("hidden");
+          modalImgFallback.classList.add("hidden");
+          modalImgPathHint.textContent = regalo.imagen;
+          modalGiftImg.src = regalo.imagen;
+
+          modalGiftImg.onerror = () => {
+            modalGiftImg.classList.add("hidden");
+            modalImgFallback.classList.remove("hidden");
+          };
+
+          modalOverlay.classList.remove("hidden-view");
+          cardElement.classList.remove("opening");
+          renderizarCajasRegalo();
+          animacionEnCurso = false;
+        }, 700);
+      }
+
+      function cerrarModalRegalo() {
+        modalOverlay.classList.add("hidden-view");
+      }
+
+      // Navegación entre pantallas
+      btnStart.addEventListener("click", () => {
+        welcomeScreen.classList.remove("active-view");
+        welcomeScreen.classList.add("hidden-view");
+
+        giftsScreen.classList.remove("hidden-view");
+        giftsScreen.classList.add("active-view");
+      });
+
+      btnBackWelcome.addEventListener("click", () => {
+        giftsScreen.classList.remove("active-view");
+        giftsScreen.classList.add("hidden-view");
+
+        welcomeScreen.classList.remove("hidden-view");
+        welcomeScreen.classList.add("active-view");
+      });
+
+      btnCloseGift.addEventListener("click", cerrarModalRegalo);
+      btnCloseX.addEventListener("click", cerrarModalRegalo);
+
+      modalOverlay.addEventListener("click", (e) => {
+        if (e.target === modalOverlay) {
+          cerrarModalRegalo();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modalOverlay.classList.contains("hidden-view")) {
+          cerrarModalRegalo();
+        }
+      });
+
+      // Inicialización
+      crearNieveNavidena();
+      cargarBienvenida();
+      renderizarCajasRegalo();
+      renderizarCajasBloqueadas();
+    });
+  </script>
+</body>
+</html>
