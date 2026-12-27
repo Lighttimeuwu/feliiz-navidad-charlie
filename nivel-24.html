@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Feliz nivel 24 · Una noche mágica</title>
 <meta name="description" content="Una celebración llena de estrellas, cariño y cinco pequeñas sorpresas. ¡Feliz nivel 24!">
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=DM+Sans:wght@400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=DM+Sans:wght@400;600&family=Gochi+Hand&family=Pixelify+Sans&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; background: #12051a; }
@@ -61,6 +61,16 @@ dialog .eyebrow { display: block; color: #a1175a; margin-top: 10px; }
 @keyframes titilar { from { opacity: .35; } }
 @keyframes burst { to { transform: translate(var(--x), 105vh) rotate(var(--turn)); opacity: .2; } }
 .paused *, .paused *::before { animation: none !important; }
+/* Botones retro */
+.main-btn, .top button, .card b, .discover { font-family: "Pixelify Sans", monospace; text-transform: uppercase; letter-spacing: 1px; border-radius: 0; }
+.main-btn, .top button, .card b { display: inline-block; color: #fff; background: #d9246f; border: 3px solid #fff; box-shadow: inset -4px -4px 0 #8a0f48, inset 4px 4px 0 #ff8fc0, 6px 6px 0 #000; text-shadow: 2px 2px 0 #4a0526; }
+.top button, .card b { padding: 8px 14px; font-size: 13px; }
+.card b { margin-top: 4px; }
+.main-btn:hover:enabled, .top button:hover, .card:hover b { background: #7b2cd1; box-shadow: inset -4px -4px 0 #471487, inset 4px 4px 0 #b98cff, 6px 6px 0 #000; }
+.main-btn:active:enabled, .top button:active, .card:active b { translate: 4px 4px; box-shadow: inset 4px 4px 0 #4a0526, 2px 2px 0 #000; }
+.discover { width: fit-content; margin: auto; text-decoration: none; border-bottom: 3px dashed #ffd166; padding-bottom: 4px; }
+.card { border-radius: 0; border: 3px solid #ff9cc8; box-shadow: 8px 8px 0 #000; }
+.card.opened { border-color: #ffd166; }
 </style>
 </head>
 <body>
