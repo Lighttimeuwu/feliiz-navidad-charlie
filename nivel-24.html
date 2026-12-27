@@ -71,6 +71,16 @@ dialog .eyebrow { display: block; color: #a1175a; margin-top: 10px; }
 .discover { width: fit-content; margin: auto; text-decoration: none; border-bottom: 3px dashed #ffd166; padding-bottom: 4px; }
 .card { border-radius: 0; border: 3px solid #ff9cc8; box-shadow: 8px 8px 0 #000; }
 .card.opened { border-color: #ffd166; }
+/* Textos más grandes */
+h1 { font-size: clamp(42px, 8vw, 88px); line-height: 1; max-width: 760px; margin-left: auto; margin-right: auto; }
+.largo { font-size: clamp(19px, 3vw, 24px); line-height: 1.6; max-width: 620px; margin: 12px auto; }
+.mensaje { font-size: clamp(28px, 5vw, 44px); max-width: 760px; margin: 10px auto; }
+.pill, .eyebrow { font-size: 15px; }
+#sorpresas > p, footer p, .discover { font-size: 19px; }
+.card small { font-size: 16px; }
+.card-top, .top { font-size: 16px; }
+.top button, .card b { font-size: 16px; }
+.portrait span { font-size: clamp(15px, 2.4vw, 22px); }
 </style>
 </head>
 <body>
@@ -84,17 +94,17 @@ dialog .eyebrow { display: block; color: #a1175a; margin-top: 10px; }
     <div class="portrait left"><img id="p0" alt="Ilustración de cumpleaños en rosa y negro"><span>hoy es tu día ♡</span></div>
     <div class="portrait right"><img id="p1" alt="Ilustración de una chica con cabello rosa"><span>un año más de magia</span></div>
     <div class="pill">UNA NOCHE PARA CELEBRAR</div>
-    <h1>feliz nivel <strong>24✧</strong></h1>
+    <h1>Feliz cumpleaños charlie <strong>24✧</strong></h1>
     <div class="ornament" aria-hidden="true">── ♡ ──</div>
-    <p>Un año más de ti. Un mundo de cosas bonitas por venir.<br><span>Y unas pequeñas sorpresas que te están esperando.</span></p>
+    <p class="largo">ha sido un enorme trayecto durante largos años, lo cual es muy digno de admirar</p>
     <button class="main-btn" id="celebrar">🎉 ¡A celebrar! ✨</button>
     <a class="discover" href="#sorpresas">Descubre tus sorpresas ↓</a>
     <div class="balloon" aria-hidden="true">♡</div><div class="balloon right" aria-hidden="true">✦</div>
   </section>
   <section id="sorpresas">
     <span class="eyebrow">HECHAS CON CARIÑO</span>
-    <h2>Cinco pequeñas sorpresas</h2>
-    <p>Cada una guarda un poquito de magia. Toca una para abrirla.</p>
+    <h2 class="mensaje">YA HE RESALTADO ANTES LO MUCHO QUE ERES PARAA MI PERO...</h2>
+    <p class="largo">este es tu dia, se trata de ti...y me tome el tiempo para resaltar lo maravilloso y grande que eres aunque tu no lo veas...ya sabes la dinamica. 1 click, 1 revelacion</p>
     <div class="grid" id="lista"></div>
     <p>✨ Los mejores regalos no siempre vienen en una caja. ♡</p>
   </section>
