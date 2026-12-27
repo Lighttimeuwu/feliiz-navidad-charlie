@@ -298,7 +298,7 @@
     }
 
     /* ========================================================================
-       6. SECCIÓN DE REGALOS (5 DESBLOQUEADOS + 5 BLOQUEADOS NIVEL 24)
+       6. SECCIÓN DE REGALOS
        ======================================================================== */
     .gifts-header-banner {
       text-align: center;
@@ -347,7 +347,7 @@
     .gift-theme-4 { background: var(--panel-xmas-ice); }
     .gift-theme-5 { background: var(--panel-xmas-berry); }
 
-    .gift-card:not(.locked-gift)::after {
+    .gift-card::after {
       content: "";
       position: absolute;
       top: -50%;
@@ -424,7 +424,7 @@
       font-size: 0.95rem;
     }
 
-    /* Separador bastón de caramelo entre regalos disponibles y bloqueados */
+    /* Separador bastón de caramelo entre filas de regalos */
     .candy-cane-divider {
       margin: 30px 0 22px;
       border: 2px solid var(--border-dark);
@@ -448,71 +448,6 @@
       font-size: 0.92rem;
       border: 2px solid #ffd166;
       display: inline-block;
-    }
-
-    /* Banner donde se resalta el aviso del Nivel 24 al hacer clic */
-    .level24-alert-box {
-      margin: 0 auto 20px;
-      max-width: 720px;
-      background: #23272e;
-      color: #b0b8c4;
-      border: 3px dashed #6c757d;
-      padding: 14px 18px;
-      text-align: center;
-      font-family: var(--font-pixel);
-      font-size: 0.95rem;
-      line-height: 1.45;
-      transition: all 0.25s ease;
-    }
-
-    /* Estado resaltado al pulsar cualquiera de los 5 regalos bloqueados */
-    .level24-alert-box.highlighted {
-      background: #fff3b0;
-      color: #9b001c;
-      border: 3px solid var(--accent-red);
-      box-shadow: 0 0 0 4px #ffd166, 5px 5px 0px var(--border-dark);
-      font-weight: bold;
-      font-size: 1.05rem;
-      transform: scale(1.02);
-    }
-
-    /* Estilos de las 5 cajas bloqueadas de abajo */
-    .gift-card.locked-gift {
-      background: repeating-linear-gradient(
-        -45deg,
-        #d8dee9,
-        #d8dee9 10px,
-        #c5cedb 10px,
-        #c5cedb 20px
-      );
-      filter: grayscale(0.35);
-      opacity: 0.92;
-    }
-
-    .gift-card.locked-gift:hover {
-      transform: translateY(-3px);
-      filter: grayscale(0.1);
-    }
-
-    .gift-card.locked-gift .gift-status-tag {
-      background: #2b2d42;
-      color: #ffd166;
-    }
-
-    .gift-card.locked-gift .gift-box-visual {
-      animation: none;
-    }
-
-    .gift-card.locked-shake {
-      animation: lockedWobble 0.45s ease;
-    }
-
-    @keyframes lockedWobble {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px) rotate(-2deg); }
-      40% { transform: translateX(7px) rotate(2deg); }
-      60% { transform: translateX(-5px) rotate(-1deg); }
-      80% { transform: translateX(5px) rotate(1deg); }
     }
 
     /* ========================================================================
@@ -543,6 +478,26 @@
       0%   { transform: translateY(0) rotate(0deg); }
       50%  { transform: translateY(-12px) rotate(-8deg); }
       100% { transform: translateY(-32px) rotate(18deg); opacity: 0.2; }
+    }
+
+    html.glitch-active {
+      background: #000;
+      overflow: hidden;
+    }
+
+    body.glitch-transition {
+      pointer-events: none;
+      animation: glitchDisappear 1.4s ease-in forwards;
+    }
+
+    @keyframes glitchDisappear {
+      0%   { transform: translateX(0) skewX(0); filter: blur(0); opacity: 1; }
+      15%  { transform: translateX(-6px) skewX(1deg); filter: blur(1px); }
+      25%  { transform: translateX(8px) skewX(-2deg); filter: blur(2px); }
+      40%  { transform: translateX(-10px) skewX(2deg); filter: blur(3px); }
+      55%  { transform: translateX(7px) skewX(-1deg); filter: blur(4px); opacity: 0.85; }
+      75%  { transform: translateX(-4px) scaleY(0.98); filter: blur(8px); opacity: 0.5; }
+      100% { transform: scaleY(0.96); filter: blur(16px); opacity: 0; }
     }
 
     /* ========================================================================
@@ -800,7 +755,7 @@
       </div>
     </section>
 
-    <!-- VISTA 2: SECCIÓN DE REGALOS (5 DESBLOQUEADOS + 5 BLOQUEADOS) -->
+    <!-- VISTA 2: SECCIÓN DE REGALOS -->
     <section id="gifts-screen" class="retro-window hidden-view">
       <div class="window-body">
         <div class="window-controls">
@@ -813,18 +768,13 @@
         <!-- Fila superior: 5 regalos interactivos -->
         <div id="gifts-grid" class="gifts-grid"></div>
 
-        <!-- Separador navideño hacia los regalos bloqueados -->
+        <!-- Separador navideño hacia los regalos del nivel 24 -->
         <div class="candy-cane-divider">
-          <span>🔒 REGALOS BLOQUEADOS — NIVEL 24 REQUERIDO 🔒</span>
+          <span>🎁 REGALOS DEL NIVEL 24 🎁</span>
         </div>
 
-        <!-- Recuadro del mensaje que se resalta al hacer clic en una caja bloqueada -->
-        <div id="level24-alert" class="level24-alert-box" role="status" aria-live="polite">
-          se que capaz te da curiosidad que hay aca...pero debes desbloquear el nivel 24 para saberlo
-        </div>
-
-        <!-- Fila inferior: 5 regalos bloqueados -->
-        <div id="locked-gifts-grid" class="gifts-grid"></div>
+        <!-- Fila inferior: 5 regalos del nivel 24 -->
+        <div id="level24-gifts-grid" class="gifts-grid"></div>
       </div>
     </section>
 
@@ -886,12 +836,10 @@
 
       textosInterfaz: {
         tituloSeccionRegalos: "cada caja es un pequeño trozo de lo que siento",
-        textoBotonCerrarRegalo: "Volver a los regalos",
-        mensajeBloqueadoNivel24:
-          "se que capaz te da curiosidad que hay aca...pero debes desbloquear el nivel 24 para saberlo"
+        textoBotonCerrarRegalo: "Volver a los regalos"
       },
 
-      // Los 5 regalos desbloqueados (fila superior)
+      // Los primeros 5 regalos aparecen arriba y los siguientes 5, en la fila del nivel 24.
       regalos: [
         {
           id: 1,
@@ -947,6 +895,56 @@
           temaVisual: "gift-theme-5",
           colorCaja: "#9d4edd",
           colorLazo: "#ffd166"
+        },
+        {
+          id: 6,
+          etiquetaCaja: "Regalo #6",
+          titulo: "Contenido pendiente",
+          mensaje: "Este regalo está pendiente de personalizar.",
+          imagen: "",
+          temaVisual: "gift-theme-1",
+          colorCaja: "#e63946",
+          colorLazo: "#ffd166"
+        },
+        {
+          id: 7,
+          etiquetaCaja: "Regalo #7",
+          titulo: "Contenido pendiente",
+          mensaje: "Este regalo está pendiente de personalizar.",
+          imagen: "",
+          temaVisual: "gift-theme-2",
+          colorCaja: "#2d6a4f",
+          colorLazo: "#ff4d6d"
+        },
+        {
+          id: 8,
+          etiquetaCaja: "Regalo #8",
+          titulo: "Contenido pendiente",
+          mensaje: "Este regalo está pendiente de personalizar.",
+          imagen: "",
+          temaVisual: "gift-theme-3",
+          colorCaja: "#ffb703",
+          colorLazo: "#d90429"
+        },
+        {
+          id: 9,
+          etiquetaCaja: "Regalo #9",
+          titulo: "Contenido pendiente",
+          mensaje: "Este regalo está pendiente de personalizar.",
+          imagen: "",
+          temaVisual: "gift-theme-4",
+          colorCaja: "#4cc9f0",
+          colorLazo: "#ffffff"
+        },
+        {
+          id: 10,
+          etiquetaCaja: "Regalo #10",
+          titulo: "Contenido pendiente",
+          mensaje: "Este regalo está pendiente de personalizar.",
+          imagen: "",
+          temaVisual: "gift-theme-5",
+          colorCaja: "#9d4edd",
+          colorLazo: "#ffd166"
         }
       ]
     };
@@ -959,8 +957,7 @@
       const welcomeScreen = document.getElementById("welcome-screen");
       const giftsScreen = document.getElementById("gifts-screen");
       const giftsGrid = document.getElementById("gifts-grid");
-      const lockedGiftsGrid = document.getElementById("locked-gifts-grid");
-      const level24Alert = document.getElementById("level24-alert");
+      const level24GiftsGrid = document.getElementById("level24-gifts-grid");
 
       const welcomeTitle = document.getElementById("welcome-title");
       const welcomeMessage = document.getElementById("welcome-message");
@@ -985,7 +982,6 @@
 
       const regalosAbiertos = new Set();
       let animacionEnCurso = false;
-      let alertaTimeout = null;
 
       // 1. Generar nieve navideña ligera en pantalla
       function crearNieveNavidena() {
@@ -1011,7 +1007,6 @@
         btnStartText.textContent = CONFIGURACION_PAGINA.bienvenida.textoBotonContinuar;
         giftsSectionTitle.textContent = CONFIGURACION_PAGINA.textosInterfaz.tituloSeccionRegalos;
         btnCloseText.textContent = CONFIGURACION_PAGINA.textosInterfaz.textoBotonCerrarRegalo;
-        level24Alert.textContent = CONFIGURACION_PAGINA.textosInterfaz.mensajeBloqueadoNivel24;
 
         const rutaImg = CONFIGURACION_PAGINA.bienvenida.imagenOpcional.trim();
         if (rutaImg !== "") {
@@ -1026,11 +1021,12 @@
         }
       }
 
-      // 3. Renderizar los 5 regalos disponibles (fila superior)
+      // 3. Renderizar los regalos de ambas filas
       function renderizarCajasRegalo() {
         giftsGrid.innerHTML = "";
+        level24GiftsGrid.innerHTML = "";
 
-        CONFIGURACION_PAGINA.regalos.forEach((regalo) => {
+        CONFIGURACION_PAGINA.regalos.forEach((regalo, indice) => {
           const card = document.createElement("div");
           card.className = `gift-card ${regalo.temaVisual}`;
           card.setAttribute("role", "button");
@@ -1041,82 +1037,39 @@
           if (yaAbierto) card.classList.add("opened");
 
           card.innerHTML = `
-            <span class="gift-card-badge">#0${regalo.id}</span>
+            <span class="gift-card-badge">#${String(regalo.id).padStart(2, "0")}</span>
             <span class="gift-status-tag">${yaAbierto ? "ABIERTO 🎄" : "ABRIR ★"}</span>
 
             <div class="gift-box-visual">
-              ${crearSVGCajaRegalo(regalo.colorCaja, regalo.colorLazo, regalo.id, false)}
+              ${crearSVGCajaRegalo(regalo.colorCaja, regalo.colorLazo, regalo.id)}
             </div>
 
             <div class="gift-card-label">${regalo.etiquetaCaja}</div>
           `;
 
-          card.addEventListener("click", () => abrirRegalo(regalo, card));
+          const activarRegalo = () => {
+            if (indice < 5) {
+              abrirRegalo(regalo, card);
+            } else {
+              abrirPaginaNivel24();
+            }
+          };
+
+          card.addEventListener("click", activarRegalo);
           card.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              abrirRegalo(regalo, card);
+              activarRegalo();
             }
           });
 
-          giftsGrid.appendChild(card);
+          (indice < 5 ? giftsGrid : level24GiftsGrid).appendChild(card);
         });
       }
 
-      // 4. Renderizar los 5 regalos bloqueados (fila inferior)
-      function renderizarCajasBloqueadas() {
-        lockedGiftsGrid.innerHTML = "";
-
-        for (let i = 1; i <= 5; i++) {
-          const numeroCaja = i + 5;
-          const card = document.createElement("div");
-          card.className = "gift-card locked-gift";
-          card.setAttribute("role", "button");
-          card.setAttribute("tabindex", "0");
-          card.setAttribute("aria-label", `Regalo bloqueado #${numeroCaja}`);
-
-          card.innerHTML = `
-            <span class="gift-card-badge">#${numeroCaja < 10 ? "0" + numeroCaja : numeroCaja}</span>
-            <span class="gift-status-tag">LVL 24 🔒</span>
-
-            <div class="gift-box-visual">
-              ${crearSVGCajaRegalo("#6c757d", "#adb5bd", i, true)}
-            </div>
-
-            <div class="gift-card-label">Regalo #${numeroCaja} (Bloqueado)</div>
-          `;
-
-          const activarAvisoNivel24 = () => {
-            // Sacudida de caja cerrada
-            card.classList.remove("locked-shake");
-            void card.offsetWidth; // Reinicia la animación CSS
-            card.classList.add("locked-shake");
-
-            // Resaltar el texto exacto solicitado
-            level24Alert.textContent = CONFIGURACION_PAGINA.textosInterfaz.mensajeBloqueadoNivel24;
-            level24Alert.classList.add("highlighted");
-
-            clearTimeout(alertaTimeout);
-            alertaTimeout = setTimeout(() => {
-              level24Alert.classList.remove("highlighted");
-            }, 3200);
-          };
-
-          card.addEventListener("click", activarAvisoNivel24);
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              activarAvisoNivel24();
-            }
-          });
-
-          lockedGiftsGrid.appendChild(card);
-        }
-      }
-
-      // Genera el SVG de cada caja navideña (abrible o con candado)
-      function crearSVGCajaRegalo(colorCaja, colorLazo, variante, bloqueado) {
-        const simboloCentro = bloqueado ? "🔒" : ["🎄", "❄", "★", "🔔", "🦌"][(variante - 1) % 5];
+      // Genera el SVG de cada caja navideña
+      function crearSVGCajaRegalo(colorCaja, colorLazo, variante) {
+        const simboloCentro = ["🎄", "❄", "★", "🔔", "🦌"][(variante - 1) % 5];
 
         return `
           <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1150,15 +1103,20 @@
           modalGiftTitle.textContent = regalo.titulo;
           modalGiftText.textContent = regalo.mensaje;
 
-          modalGiftImg.classList.remove("hidden");
-          modalImgFallback.classList.add("hidden");
-          modalImgPathHint.textContent = regalo.imagen;
-          modalGiftImg.src = regalo.imagen;
-
+          modalImgPathHint.textContent = regalo.imagen || "Imagen pendiente";
           modalGiftImg.onerror = () => {
             modalGiftImg.classList.add("hidden");
             modalImgFallback.classList.remove("hidden");
           };
+          if (regalo.imagen) {
+            modalGiftImg.classList.remove("hidden");
+            modalImgFallback.classList.add("hidden");
+            modalGiftImg.src = regalo.imagen;
+          } else {
+            modalGiftImg.removeAttribute("src");
+            modalGiftImg.classList.add("hidden");
+            modalImgFallback.classList.remove("hidden");
+          }
 
           modalOverlay.classList.remove("hidden-view");
           cardElement.classList.remove("opening");
@@ -1166,6 +1124,30 @@
           animacionEnCurso = false;
         }, 700);
       }
+
+      function abrirPaginaNivel24() {
+        if (animacionEnCurso) return;
+        animacionEnCurso = true;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.location.href = "nivel-24.html";
+          return;
+        }
+
+        document.documentElement.classList.add("glitch-active");
+        document.body.classList.add("glitch-transition");
+        setTimeout(() => {
+          window.location.href = "nivel-24.html";
+        }, 1400);
+      }
+
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          document.documentElement.classList.remove("glitch-active");
+          document.body.classList.remove("glitch-transition");
+          animacionEnCurso = false;
+        }
+      });
 
       function cerrarModalRegalo() {
         modalOverlay.classList.add("hidden-view");
@@ -1207,7 +1189,6 @@
       crearNieveNavidena();
       cargarBienvenida();
       renderizarCajasRegalo();
-      renderizarCajasBloqueadas();
     });
   </script>
 </body>
